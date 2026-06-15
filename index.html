@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستكشف المحيطات العالمي - منصة تفاعلية لأعماق البحار</title>
+    <!-- Google Fonts for premium Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Main Style sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress-bar"></div>
+
+    <!-- Header & Navigation -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-icon">🌊</div>
+                <div class="logo-text">
+                    <h1>مستكشف المحيطات العالمي</h1>
+                    <span>معهد أبحاث البحار والمحيطات</span>
+                </div>
+            </div>
+            
+            <nav class="main-nav" id="main-nav">
+                <ul>
+                    <li><a href="#hero" class="active">الرئيسية</a></li>
+                    <li><a href="#map-section">الخريطة التفاعلية</a></li>
+                    <li><a href="#oceans">المحيطات</a></li>
+                    <li><a href="#depth-zones">طبقات الأعماق</a></li>
+                    <li><a href="#species">الكائنات البحرية</a></li>
+                    <li><a href="#wrecks-volcanoes">حطام وبراكين</a></li>
+                    <li><a href="#visualizations">البيانات العلمية</a></li>
+                    <li><a href="#threats">التهديدات</a></li>
+                    <li><a href="#gallery">المعرض</a></li>
+                </ul>
+            </nav>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="قائمة التنقل">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div id="hero-particles"></div>
+        <div class="hero-content">
+            <span class="hero-badge">بوابة العلوم والاستكشاف الجغرافي</span>
+            <h2 class="hero-title">مستكشف المحيطات العالمي</h2>
+            <p class="hero-subtitle">رحلة علمية وثائقية تفاعلية لاستكشاف غياهب أعمق البحار وفك أسرار المحيطات الغامضة التي تغطي كوكبنا الأزرق.</p>
+            <div class="hero-buttons">
+                <a href="#map-section" class="btn btn-primary">ابدأ الاستكشاف التفاعلي</a>
+                <a href="#depth-zones" class="btn btn-secondary">سبر طبقات الأعماق</a>
+            </div>
+        </div>
+        <div class="hero-bottom-wave">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,32L120,42.7C240,53,480,75,720,74.7C960,75,1200,53,1320,42.7L1440,32L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z" fill="var(--bg-dark)"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Global Search & Stats Section -->
+    <section class="search-stats-section">
+        <div class="section-container">
+            
+            <!-- Dynamic Search System -->
+            <div class="search-wrapper">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="global-search" placeholder="ابحث عن محيط، كائن بحري، خندق سحيق، حطام سفينة، أو بعثة علمية...">
+                    <button class="search-btn" id="search-btn">ابحث</button>
+                </div>
+                <div class="search-tags">
+                    <span class="tag-label">بحث سريع:</span>
+                    <button class="tag-item" data-query="حوت">الحيتان</button>
+                    <button class="tag-item" data-query="ماريانا">خندق ماريانا</button>
+                    <button class="tag-item" data-query="تيتانيك">تيتانيك</button>
+                    <button class="tag-item" data-query="الشعب المرجانية">الشعب المرجانية</button>
+                    <button class="tag-item" data-query="الهادئ">المحيط الهادئ</button>
+                </div>
+            </div>
+
+            <!-- Search Results Display Area -->
+            <div id="search-results-container" class="search-results-container hidden">
+                <div class="search-results-header">
+                    <h3>نتائج البحث (<span id="results-count">0</span>)</h3>
+                    <button id="close-results" class="close-btn">&times; إغلاق النتائج</button>
+                </div>
+                <div id="search-results-grid" class="search-results-grid">
+                    <!-- Dynamic Search Cards go here -->
+                </div>
+            </div>
+
+            <!-- Ocean Statistics Dashboard -->
+            <div class="stats-dashboard" id="stats-dashboard">
+                <div class="stat-card" data-aos="fade-up">
+                    <div class="stat-icon">🌎</div>
+                    <div class="stat-number" data-target="70.8">0</div>
+                    <div class="stat-unit">%</div>
+                    <div class="stat-label">تغطية المياه لسطح الأرض</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-delay="100">
+                    <div class="stat-icon">📐</div>
+                    <div class="stat-number" data-target="3688">0</div>
+                    <div class="stat-unit">م</div>
+                    <div class="stat-label">متوسط عمق المحيطات</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-delay="200">
+                    <div class="stat-icon">⚓</div>
+                    <div class="stat-number" data-target="10994">0</div>
+                    <div class="stat-unit">م</div>
+                    <div class="stat-label">أعمق نقطة (تشالنجر ديب)</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-delay="300">
+                    <div class="stat-icon">🐠</div>
+                    <div class="stat-number" data-target="240000">0</div>
+                    <div class="stat-unit">+</div>
+                    <div class="stat-label">الأنواع البحرية المكتشفة</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-delay="400">
+                    <div class="stat-icon">🪸</div>
+                    <div class="stat-number" data-target="284300">0</div>
+                    <div class="stat-unit">كم²</div>
+                    <div class="stat-label">مساحة الشعاب المرجانية</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive World Ocean Map Section -->
+    <section id="map-section" class="map-section">
+        <div class="section-container">
+            <div class="section-header text-center">
+                <span class="section-tag">نظام المعلومات الجغرافية البحري (GIS)</span>
+                <h2>خريطة المحيطات التفاعلية العالمية</h2>
+                <p>تفاعل مع الخريطة لاستكشاف المواقع البحرية الهامة، الخنادق السحيقة، الشعاب المرجانية وحطام السفن الشهيرة.</p>
+            </div>
+
+            <div class="map-layout">
+                <!-- SVG Interactive Map Container -->
+                <div class="map-container-wrapper">
+                    <div class="map-legend">
+                        <div class="legend-item"><span class="legend-dot trench"></span> خنادق سحيقة</div>
+                        <div class="legend-item"><span class="legend-dot reef"></span> شعاب مرجانية</div>
+                        <div class="legend-item"><span class="legend-dot wreck"></span> حطام سفن</div>
+                        <div class="legend-item"><span class="legend-dot volcano"></span> براكين غارقة</div>
+                    </div>
+                    <div class="interactive-map-svg" id="world-map">
+                        <!-- Custom rendered SVG of the World Oceans and continents -->
+                        <svg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Ocean Background -->
+                            <rect width="1000" height="500" class="map-ocean-bg" />
+                            
+                            <!-- Graticule lines -->
+                            <g class="map-graticules">
+                                <line x1="0" y1="250" x2="1000" y2="250" />
+                                <line x1="500" y1="0" x2="500" y2="500" />
+                                <circle cx="500" cy="250" r="150" />
+                                <circle cx="500" cy="250" r="300" />
+                            </g>
+
+                            <!-- Stylized Continents Paths (Normalized mercator-ish coordinates) -->
+                            <!-- North America -->
+                            <path d="M 50,80 L 120,70 L 180,60 L 220,50 L 250,55 L 280,40 L 310,60 L 330,80 L 300,100 L 280,110 L 260,115 L 270,140 L 260,170 L 240,185 L 210,190 L 205,215 L 180,240 L 175,260 L 165,260 L 170,230 L 160,200 L 130,195 L 115,225 L 90,200 L 105,170 L 80,140 L 60,145 L 45,125 Z" class="map-continent" />
+                            <!-- South America -->
+                            <path d="M 175,260 L 200,265 L 225,275 L 240,290 L 270,310 L 285,340 L 260,380 L 245,410 L 220,450 L 205,470 L 195,470 L 195,450 L 200,410 L 185,370 L 170,335 L 160,305 L 165,280 Z" class="map-continent" />
+                            <!-- Eurasia (Europe + Asia) -->
+                            <path d="M 450,80 L 480,50 L 520,30 L 570,35 L 610,25 L 670,30 L 730,40 L 800,35 L 850,45 L 890,50 L 910,80 L 880,100 L 885,125 L 900,155 L 880,180 L 850,210 L 830,230 L 800,240 L 775,220 L 770,195 L 745,190 L 720,210 L 710,235 L 680,245 L 640,225 L 610,205 L 580,200 L 560,215 L 530,180 L 515,190 L 490,175 L 485,140 L 460,120 L 440,110 Z" class="map-continent" />
+                            <!-- Africa -->
+                            <path d="M 445,215 L 470,205 L 495,200 L 520,205 L 530,220 L 545,225 L 555,245 L 575,250 L 590,265 L 595,290 L 570,320 L 565,345 L 550,385 L 535,415 L 520,430 L 510,430 L 505,400 L 495,370 L 480,345 L 470,320 L 450,305 L 435,285 L 430,250 L 435,230 Z" class="map-continent" />
+                            <!-- Australia & Maritime SE Asia -->
+                            <path d="M 780,310 L 820,310 L 850,325 L 870,350 L 860,395 L 840,410 L 800,405 L 775,395 L 760,375 L 755,340 Z" class="map-continent" />
+                            <!-- Antarctica -->
+                            <path d="M 100,485 L 200,480 L 300,485 L 400,480 L 500,485 L 600,480 L 700,485 L 800,480 L 900,485 L 950,490 L 50,490 Z" class="map-continent" />
+
+                            <!-- Interactive Map Markers (Pulsing circles + paths) -->
+                            <!-- Mariana Trench (11.3733, 142.1867) -> Map px: (800, 210) -->
+                            <g class="map-marker trench" data-id="mariana" transform="translate(800, 210)">
+                                <circle r="15" class="marker-pulse" />
+                                <circle r="6" class="marker-core" />
+                            </g>
+                            <!-- Tonga Trench (-22.93, -174.78) -> Map px: (930, 320) -->
+                            <g class="map-marker trench" data-id="tonga" transform="translate(930, 320)">
+                                <circle r="15" class="marker-pulse" />
+                                <circle r="6" class="marker-core" />
+                            </g>
+                            <!-- Titanic Wreck (41.7269, -49.9482) -> Map px: (360, 130) -->
+                            <g class="map-marker wreck" data-id="titanic" transform="translate(360, 130)">
+                                <circle r="15" class="marker-pulse" />
+                                <circle r="6" class="marker-core" />
+                            </g>
+                            <!-- Great Barrier Reef (-18.287, 147.69) -> Map px: (830, 335) -->
+                            <g class="map-marker reef" data-id="gbr" transform="translate(830, 335)">
+                                <circle r="15" class="marker-pulse" />
+                                <circle r="6" class="marker-core" />
+                            </g>
+                            <!-- Kavachi Volcano (-9.02, 157.95) -> Map px: (865, 275) -->
+                            <g class="map-marker volcano" data-id="kavachi" transform="translate(865, 275)">
+                                <circle r="15" class="marker-pulse" />
+                                <circle r="6" class="marker-core" />
+                            </g>
+                            <!-- Kuril-Kamchatka Trench (47.5, 155.3) -> Map px: (825, 115) -->
+                            <g class="map-marker trench" data-id="kuril" transform="translate(825, 115)">
+                                <circle r="15" class="marker-pulse" />
+                                <circle r="6" class="marker-core" />
+                            </g>
+                            <!-- Philippine Trench (10.47, 126.6) -> Map px: (760, 205) -->
+                            <g class="map-marker trench" data-id="philippine" transform="translate(760, 205)">
+                                <circle r="15" class="marker-pulse" />
+                                <circle r="6" class="marker-core" />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Info Side Panel -->
+                <div class="map-info-panel" id="map-info-panel">
+                    <div class="panel-placeholder" id="panel-placeholder">
+                        <div class="placeholder-icon">🧭</div>
+                        <h4>استكشف خريطة المحيطات</h4>
+                        <p>اضغط على أي نقطة نابضة على الخريطة لعرض تفاصيلها الجغرافية والعلمية وتاريخ استكشافها.</p>
+                    </div>
+                    <div class="panel-content hidden" id="panel-content">
+                        <button class="panel-close" id="panel-close">&times;</button>
+                        <span class="panel-tag" id="panel-tag">خندق سحيق</span>
+                        <h3 class="panel-title" id="panel-title">أخدود ماريانا</h3>
+                        
+                        <div class="panel-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">العمق الأقصى:</span>
+                                <strong class="meta-val" id="panel-depth">10,994 متر</strong>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">الإحداثيات:</span>
+                                <strong class="meta-val" id="panel-coords">11.3733° N, 142.1867° E</strong>
+                            </div>
+                        </div>
+
+                        <div class="panel-body">
+                            <p class="panel-desc" id="panel-desc">هو أعمق نقطة على سطح الأرض، ويقع في غرب المحيط الهادئ. يمتاز بظلمة تامة وضغط مائي هائل يعادل 1000 ضعف الضغط الجوي عند سطح البحر.</p>
+                            
+                            <div class="panel-story-box">
+                                <h5>البعثات والاستكشاف:</h5>
+                                <p id="panel-story">تم استكشاف أعمق نقطة فيه والمعروفة بـ "تشالنجر ديب" لأول مرة في عام 1960 بواسطة الغواصة تريست، ولاحقاً بواسطة المخرج جيمس كاميرون في عام 2012.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Oceans Database Section -->
+    <section id="oceans" class="oceans-section">
+        <div class="section-container">
+            <div class="section-header text-center">
+                <span class="section-tag">قاعدة البيانات العالمية</span>
+                <h2>موسوعة المحيطات الخمسة</h2>
+                <p>الملف التعريفي والبيانات العلمية المفصلة للمسطحات المائية الضخمة على كوكبنا الأزرق.</p>
+            </div>
+
+            <!-- Ocean Tabs Selector -->
+            <div class="ocean-tabs" id="ocean-tabs">
+                <button class="ocean-tab-btn active" data-ocean="pacific">المحيط الهادئ</button>
+                <button class="ocean-tab-btn" data-ocean="atlantic">المحيط الأطلسي</button>
+                <button class="ocean-tab-btn" data-ocean="indian">المحيط الهندي</button>
+                <button class="ocean-tab-btn" data-ocean="arctic">المحيط المتجمد الشمالي</button>
+                <button class="ocean-tab-btn" data-ocean="southern">المحيط الجنوبي</button>
+            </div>
+
+            <!-- Ocean Content Dashboard -->
+            <div class="ocean-dashboard" id="ocean-dashboard">
+                <!-- Content will load dynamically from script.js. Fallback static content for Pacific -->
+                <div class="ocean-data-grid">
+                    <div class="ocean-text-content">
+                        <div class="ocean-badge">أكبر مسطح مائي على كوكب الأرض</div>
+                        <h3 id="ocean-title">المحيط الهادئ (الأطلس الجغرافي)</h3>
+                        <p id="ocean-description" class="ocean-description">يمتد المحيط الهادئ من القطب الشمالي شمالاً إلى المحيط المتجمد الجنوبي جنوباً، ويحدها من الغرب آسيا وأستراليا ومن الشرق الأمريكتان. يغطي ما يقرب من 46% من مساحة مياه الأرض وثلث مساحتها الإجمالية، مما يجعله أكبر من كل مساحة اليابسة مجتمعة.</p>
+                        
+                        <div class="narrative-box">
+                            <h4>وثائقي المحيط:</h4>
+                            <p id="ocean-narrative">تاريخياً، قاد المغامر فرناندو ماجلان البعثة الإسبانية الأولى عبر هذا المحيط في عام 1520 وأطلق عليه اسم "المسالم" أو "الهادئ" بسبب هدوء مياهه في ذلك الوقت. يضم الحزام الناري النشط بركانياً وزلزالياً.</p>
+                        </div>
+                    </div>
+
+                    <div class="ocean-specs-panel">
+                        <div class="spec-row">
+                            <span class="spec-name">المساحة الإجمالية:</span>
+                            <span class="spec-val" id="ocean-area">165,250,000 كم²</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-name">متوسط العمق:</span>
+                            <span class="spec-val" id="ocean-avg-depth">4,280 متر</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-name">أقصى عمق مسجل:</span>
+                            <span class="spec-val" id="ocean-max-depth">10,994 متر (خندق ماريانا)</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-name">التيارات المائية الرئيسية:</span>
+                            <span class="spec-val" id="ocean-currents">تيار كروشيو، تيار كاليفورنيا، تيار بيرو</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-name">الحياة البحرية البارزة:</span>
+                            <span class="spec-val" id="ocean-life">الحوت الأزرق، سمكة القرش الأبيض، الحبار العملاق</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depth Zones Explorer Section -->
+    <section id="depth-zones" class="depth-zones-section">
+        <div class="section-container">
+            <div class="section-header text-center">
+                <span class="section-tag">الفيزياء والبيولوجيا البحرية</span>
+                <h2>مستكشف طبقات أعماق البحار</h2>
+                <p>انزل عمودياً لترى كيف تتغير الإضاءة، الضغط، والحرارة، وتعرف على الكائنات التي تعيش في كل طبقة.</p>
+            </div>
+
+            <div class="depth-explorer-layout">
+                <!-- Vertical Ruler / Slider -->
+                <div class="depth-ruler-container">
+                    <div class="depth-layer-trigger active" data-zone="sunlight">
+                        <span class="zone-meter">0m - 200m</span>
+                        <span class="zone-title-ar">المنطقة المضاءة</span>
+                    </div>
+                    <div class="depth-layer-trigger" data-zone="twilight">
+                        <span class="zone-meter">200m - 1000m</span>
+                        <span class="zone-title-ar">منطقة الشفق</span>
+                    </div>
+                    <div class="depth-layer-trigger" data-zone="midnight">
+                        <span class="zone-meter">1000m - 4000m</span>
+                        <span class="zone-title-ar">منطقة منتصف الليل</span>
+                    </div>
+                    <div class="depth-layer-trigger" data-zone="abyssal">
+                        <span class="zone-meter">4000m - 6000m</span>
+                        <span class="zone-title-ar">المنطقة السحيقة</span>
+                    </div>
+                    <div class="depth-layer-trigger" data-zone="hadal">
+                        <span class="zone-meter">6000m - 11000m</span>
+                        <span class="zone-title-ar">منطقة الأعماق الأخدودية</span>
+                    </div>
+                    
+                    <div class="ruler-line">
+                        <div class="ruler-indicator" id="ruler-indicator"></div>
+                    </div>
+                </div>
+
+                <!-- Depth Details Panel -->
+                <div class="depth-details-card" id="depth-details-card">
+                    <!-- Dynamic rendering from script.js. Default Sunlight zone -->
+                    <div class="depth-card-header">
+                        <span class="depth-range-pill" id="zone-range">0 - 200 متر</span>
+                        <h3 id="zone-name">المنطقة المضاءة بال شمس (Epipelagic Zone)</h3>
+                    </div>
+
+                    <div class="depth-environmental-stats">
+                        <div class="env-stat">
+                            <div class="env-icon">☀️</div>
+                            <div class="env-info">
+                                <span class="env-label">نسبة الإضاءة</span>
+                                <strong id="zone-light">100% - ضوء النهار كامل</strong>
+                            </div>
+                        </div>
+                        <div class="env-stat">
+                            <div class="env-icon">🌡️</div>
+                            <div class="env-info">
+                                <span class="env-label">متوسط الحرارة</span>
+                                <strong id="zone-temp">12°C إلى 36°C</strong>
+                            </div>
+                        </div>
+                        <div class="env-stat">
+                            <div class="env-icon">⚖️</div>
+                            <div class="env-info">
+                                <span class="env-label">الضغط الجوي</span>
+                                <strong id="zone-pressure">1 - 20 ضغط جوي (atm)</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="depth-scientific-text">
+                        <h4>الخصائص البيئية والبيولوجية:</h4>
+                        <p id="zone-desc">هذه هي الطبقة العليا التي يتغلغل فيها ضوء الشمس بكفاية للسماح بالتمثيل الضوئي. يحدث فيها أكثر من 90% من الحياة البحرية الإجمالية، وتضم الشعاب المرجانية وغابات الأعشاب البحرية والكائنات المألوفة.</p>
+                        
+                        <h5 class="mt-4">الحياة في هذه الطبقة:</h5>
+                        <p id="zone-fauna" class="zone-fauna-list">الدلافين، السلاحف البحرية، التونة، قنديل البحر، الشعاب المرجانية، القرش الأبيض الكبير.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deepest Places Table Section -->
+    <section class="deepest-places-section">
+        <div class="section-container">
+            <div class="section-header text-center">
+                <span class="section-tag">أرقام قياسية علمية</span>
+                <h2>أعمق الخنادق والوهاد على وجه الأرض</h2>
+                <p>حقائق مذهلة حول البقاع الأكثر عمقاً وضغطاً في القشرة الأرضية تحت المسطحات المائية.</p>
+            </div>
+
+            <div class="responsive-table-container">
+                <table class="premium-table">
+                    <thead>
+                        <tr>
+                            <th>الترتيب</th>
+                            <th>الخندق البحري</th>
+                            <th>الموقع والمحيط</th>
+                            <th>العمق الأقصى (متر)</th>
+                            <th>الضغط عند القاع (atm)</th>
+                            <th>أبرز البعثات الاستكشافية</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><strong>أخدود ماريانا ( Mariana Trench )</strong></td>
+                            <td>غرب المحيط الهادئ</td>
+                            <td class="highlight-text">10,994 م</td>
+                            <td>~ 1,086 atm</td>
+                            <td>الغواصة تريست (1960) / ديب سي تشالنجر (2012)</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><strong>خندق تونغا ( Tonga Trench )</strong></td>
+                            <td>جنوب غرب المحيط الهادئ</td>
+                            <td class="highlight-text">10,882 م</td>
+                            <td>~ 1,075 atm</td>
+                            <td>أفق هورايزون ديب (إجراء قياسات بالسونار)</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><strong>خندق الفلبين ( Philippine Trench )</strong></td>
+                            <td>شرق الفلبين - الهادئ</td>
+                            <td class="highlight-text">10,540 م</td>
+                            <td>~ 1,040 atm</td>
+                            <td>سفينة الأبحاث الدنماركية غالاتيا (1951)</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><strong>خندق كوريل-كامشاتكا ( Kuril-Kamchatka )</strong></td>
+                            <td>شمال غرب الهادئ</td>
+                            <td class="highlight-text">10,500 م</td>
+                            <td>~ 1,035 atm</td>
+                            <td>المسبار السوفيتي فيتياز (1950s)</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><strong>خندق كرماديك ( Kermadec Trench )</strong></td>
+                            <td>جنوب الهادئ (نيوزيلندا)</td>
+                            <td class="highlight-text">10,047 م</td>
+                            <td>~ 990 atm</td>
+                            <td>المركبة نيريوس (2014)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marine Life Explorer -->
+    <section id="species" class="species-section">
+        <div class="section-container">
+            <div class="section-header text-center">
+                <span class="section-tag">علم الحيوان البحري</span>
+                <h2>مستكشف الكائنات البحرية</h2>
+                <p>موسوعة تضم كائنات مذهلة من الحوت الأزرق العملاق إلى المخلوقات المجهرية والأعماق المظلمة.</p>
+            </div>
+
+            <!-- Species Filter Controls -->
+            <div class="species-filters" id="species-filters">
+                <button class="filter-btn active" data-filter="all">جميع الفئات</button>
+                <button class="filter-btn" data-filter="mammals">الثدييات البحرية</button>
+                <button class="filter-btn" data-filter="fish">الأسماك والقروش</button>
+                <button class="filter-btn" data-filter="invertebrates">اللافقاريات</button>
+                <button class="filter-btn" data-filter="reptiles">الزواحف البحرية</button>
+            </div>
+
+            <!-- Species Grid -->
+            <div class="species-grid" id="species-grid">
+                <!-- Dynamically generated via script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Shipwrecks and Submarine Volcanoes Section -->
+    <section id="wrecks-volcanoes" class="wrecks-volcanoes-section">
+        <div class="section-container">
+            <div class="section-header text-center">
+                <span class="section-tag">التاريخ والجيولوجيا الغارقة</span>
+                <h2>حطام السفن والبراكين المائية</h2>
+                <p>قصص وحقائق عن السفن التاريخية الغارقة والبراكين الثائرة تحت أمواج المحيطات.</p>
+            </div>
+
+            <!-- Selector Tabs -->
+            <div class="wv-tabs">
+                <button class="wv-tab-btn active" id="btn-wrecks">🚢 حطام السفن الشهيرة</button>
+                <button class="wv-tab-btn" id="btn-volcanoes">🌋 البراكين تحت المائية</button>
+            </div>
+
+            <!-- Shipwrecks Dashboard Pane -->
+            <div class="wv-pane active" id="pane-wrecks">
+                <div class="wv-grid" id="wrecks-grid">
+                    <!-- Dynamic rendering -->
+                </div>
+            </div>
+
+            <!-- Volcanoes Dashboard Pane -->
+            <div class="wv-pane" id="pane-volcanoes">
+                <div class="wv-grid" id="volcanoes-grid">
+                    <!-- Dynamic rendering -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ocean Research Missions Section -->
+    <section class="missions-section">
+        <div class="section-container">
+            <div class="section-header text-center">
+                <span class="section-tag">تاريخ العلوم والبعثات</span>
+                <h2>بعثات استكشاف المحيطات الكبرى</h2>
+                <p>محطات فارقة في تاريخ البشرية العلمي لسبر أغوار المياه وفهم أسرارها البيئية والجيولوجية.</p>
+            </div>
+
+            <div class="missions-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1872 - 1876</div>
+                    <div class="timeline-content">
+                        <h4>رحلة تشالنجر (Challenger Expedition)</h4>
+                        <p>تعتبر أول رحلة علمية بحرية حقيقية وضعت الأسس لعلم المحيطات الحديث، حيث قطعت 127 ألف كيلومتر واكتشفت ما يزيد عن 4700 كائن بحري جديد وقامت بقياس أعماق قياسية.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1960</div>
+                    <div class="timeline-content">
+                        <h4>رحلة الغواصة تريست (Bathyscaphe Trieste)</h4>
+                        <p>أول وصول بشري تاريخي لقاع خندق ماريانا (تشالنجر ديب) بعمق 10,916 متراً بقيادة جاك بيكار ودون والش، في غواصة صممت خصيصاً لتحمل الضغط العالي جداً.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1964 - مستمر</div>
+                    <div class="timeline-content">
+                        <h4>الغواصة ألفين (Alvin Submersible)</h4>
+                        <p>مركبة الغوص الأسطورية التابعة لـ NOAA ومعهد وودز هول، قامت بأكثر من 5000 غطسة تاريخية، وساعدت في اكتشاف المنافس الحرارية المائية وحطام السفينة تيتانيك.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2012</div>
+                    <div class="timeline-content">
+                        <h4>رحلة ديب سي تشالنجر (Deepsea Challenger)</h4>
+                        <p>المغامرة الفردية للمخرج والمستكشف العالمي جيمس كاميرون، حيث هبط في غواصة مصممة بأحدث تكنولوجيا النانو بمفرده إلى قاع تشالنجر ديب لتصوير وجمع عينات بيئية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scientific Data Visualizations -->
+    <section id="visualizations" class="visualizations-section">
+        <div class="section-container">
+            <div class="section-header text-center">
+                <span class="section-tag">لوحة التحليل البياني</span>
+                <h2>الرسومات البيانية والتحليلات العلمية</h2>
+                <p>بيانات بيئية وجغرافية موثقة تمثيلها هندسياً لتمكين دراسة المقارنات والنسب بشكل فوري.</p>
+            </div>
+
+            <div class="charts-container">
+                <!-- Chart 1: Ocean Depths Comparison -->
+                <div class="chart-card">
+                    <h4>مقارنة أعماق المحيطات (متوسط وعمق أقصى)</h4>
+                    <div class="chart-wrapper" id="depth-chart">
+                        <!-- Rendered via script.js using SVG -->
+                    </div>
+                </div>
+
+                <!-- Chart 2: Biodiversity distribution by Depth Zones -->
+                <div class="chart-card">
+                    <h4>التوزيع النسبي للتنوع البيولوجي حسب العمق</h4>
+                    <div class="chart-wrapper" id="biodiversity-chart">
+                        <!-- Rendered via script.js -->
+                    </div>
+                </div>
+
+                <!-- Chart 3: Threatened Species Ratio -->
+                <div class="chart-card">
+                    <h4>مستويات التهديد للكائنات البحرية الرئيسية (%)</h4>
+                    <div class="chart-wrapper" id="threat-chart">
+                        <!-- Rendered via script.js -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ocean Threats Center -->
+    <section id="threats" class="threats-section">
+        <div class="section-container">
+            <div class="section-header text-center">
+                <span class="section-tag">الوعي البيئي وحماية الطبيعة</span>
+                <h2>مركز التهديدات والمخاطر البيئية</h2>
+                <p>تتعرض المحيطات لخطر وجودي نتيجة الأنشطة البشرية والتغير المناخي. فيما يلي أبرز تلك التهديدات ومؤشرات خطورتها.</p>
+            </div>
+
+            <div class="threats-grid" id="threats-grid">
+                <!-- Rendered dynamically from script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="section-container">
+            <div class="section-header text-center">
+                <span class="section-tag">نافذة على المحيط</span>
+                <h2>معرض الصور الوثائقي المميز</h2>
+                <p>مجموعة من لقطات عالية الدقة تجسد روعة وجمال وغموض العالم المائي.</p>
+            </div>
+
+            <!-- Gallery Filter Buttons -->
+            <div class="gallery-filters" id="gallery-filters">
+                <button class="g-filter-btn active" data-gfilter="all">الكل</button>
+                <button class="g-filter-btn" data-gfilter="creatures">كائنات بحرية</button>
+                <button class="g-filter-btn" data-gfilter="reefs">شعاب ومرجان</button>
+                <button class="g-filter-btn" data-gfilter="deepsea">أعماق البحار</button>
+                <button class="g-filter-btn" data-gfilter="landscapes">مناظر طبيعية</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Rendered dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal" id="lightbox-modal">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <button class="lightbox-nav prev" id="lightbox-prev">&#10095;</button>
+        <button class="lightbox-nav next" id="lightbox-next">&#10094;</button>
+        <div class="lightbox-content">
+            <img src="" alt="" id="lightbox-img">
+            <div class="lightbox-caption" id="lightbox-caption">شرح تفصيلي للقطة المصورة</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="section-container footer-grid">
+                <div class="footer-brand">
+                    <h3>🌊 مستكشف المحيطات</h3>
+                    <p>منصة تعليمية وعلمية تهدف إلى زيادة الوعي بأهمية المحيطات وتعزيز سبل حماية الكوكب البحري بالتعاون مع المنظمات العالمية المعنية بالبيئة.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#hero">الرئيسية</a></li>
+                        <li><a href="#map-section">الخريطة التفاعلية</a></li>
+                        <li><a href="#depth-zones">طبقات الأعماق</a></li>
+                        <li><a href="#species">الكائنات البحرية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-sources">
+                    <h4>المصادر والشركاء</h4>
+                    <p>البيانات مستقاة من تقارير الإدارة الوطنية للمحيطات والغلاف الجوي (NOAA)، الجمعية الجغرافية الوطنية (National Geographic)، والاتحاد الدولي لحفظ الطبيعة (IUCN).</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026   مستكشف المحيطات العالمي. جميع الحقوق محفوظة لمحمد كرم . تم التطوير لأهداف تعليمية ووثائقية.</p>
+        </div>
+    </footer>
+
+    <!-- Script connection -->
+    <script src="script.js"></script>
+</body>
+</html>
